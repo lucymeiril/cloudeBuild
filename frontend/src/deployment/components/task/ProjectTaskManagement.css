@@ -1,0 +1,386 @@
+.ptm-container {
+  --ptm-task-columns: 92px minmax(220px, 1fr) 128px 96px 168px;
+  margin-top: 20px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.ptm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ptm-title {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+.ptm-desc {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.ptm-header-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ptm-view-tabs {
+  height: 38px;
+  display: inline-flex;
+  padding: 3px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.ptm-view-tabs button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  padding: 0 12px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.ptm-view-tabs button.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.ptm-view-tabs.status-tabs {
+  min-width: 196px;
+}
+
+.ptm-view-tabs.status-tabs button {
+  flex: 1;
+}
+
+.ptm-filter-group {
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ptm-filter-group label {
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.ptm-select {
+  height: 38px;
+  width: 100%;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 10px;
+  outline: none;
+}
+
+.ptm-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.ptm-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.ptm-metrics article {
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.ptm-metrics span {
+  display: block;
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.ptm-metrics strong {
+  display: block;
+  margin-top: 6px;
+  color: #0f172a;
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.ptm-database,
+.ptm-schedule {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.ptm-table-header,
+.ptm-table-row {
+  display: grid;
+  grid-template-columns: var(--ptm-task-columns);
+  column-gap: 14px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.ptm-table-header {
+  min-height: 42px;
+  padding: 0 16px;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.ptm-table-row,
+.ptm-schedule-row {
+  width: 100%;
+  min-height: 64px;
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  color: #475569;
+  padding: 0 16px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ptm-table-header > span,
+.ptm-table-row > * {
+  min-width: 0;
+}
+
+.ptm-table-header > span,
+.ptm-table-row > span,
+.ptm-table-row > .ptm-task-title-cell > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ptm-col-status,
+.ptm-col-title,
+.ptm-col-assignee,
+.ptm-col-priority,
+.ptm-col-due {
+  justify-self: stretch;
+}
+
+.ptm-col-assignee,
+.ptm-col-priority,
+.ptm-col-due {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.ptm-col-priority {
+  justify-content: flex-start;
+}
+
+.ptm-col-due {
+  justify-content: flex-start;
+}
+
+.ptm-table-row .ptm-col-status {
+  justify-self: start;
+}
+
+.ptm-table-row:last-child,
+.ptm-schedule-row:last-child {
+  border-bottom: 0;
+}
+
+.ptm-table-row:hover,
+.ptm-schedule-row:hover {
+  background: #f8fafc;
+}
+
+.ptm-task-title-cell strong,
+.ptm-schedule-row strong {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.ptm-task-title-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 0;
+}
+
+.ptm-check-progress {
+  width: min(280px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ptm-check-progress-meta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.ptm-check-progress-track {
+  height: 6px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.ptm-check-progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 999px;
+  transition: width 0.18s ease;
+}
+
+.ptm-state {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.ptm-status-select {
+  width: 76px;
+  min-width: 72px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 9px;
+  outline: none;
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.state-완료 {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.state-진행 {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.state-예정 {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.state-임박 {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.state-지연 {
+  color: #be123c;
+  background: #ffe4e6;
+}
+
+.ptm-overdue {
+  color: #be123c;
+  font-weight: 800;
+}
+
+.ptm-schedule-row {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.ptm-schedule-row time {
+  color: #1d4ed8;
+  font-weight: 900;
+}
+
+.ptm-schedule-row p {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.ptm-empty,
+.ptm-error {
+  padding: 44px 20px;
+  text-align: center;
+  color: #64748b;
+  background: #ffffff;
+}
+
+.ptm-error {
+  margin: 16px 0;
+  color: #be123c;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .ptm-header,
+  .ptm-header-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ptm-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ptm-table-header {
+    display: none;
+  }
+
+  .ptm-table-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px;
+  }
+
+  .ptm-schedule-row {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ptm-container {
+    padding: 16px;
+  }
+
+  .ptm-metrics {
+    grid-template-columns: 1fr;
+  }
+}
